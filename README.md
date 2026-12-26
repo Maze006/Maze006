@@ -47,23 +47,28 @@ Tracks every software licence an organisation owns. The rules live in the databa
 | **[STEMSense](https://github.com/Maze006/Woxhack)** | Lets you explore equations, graphs and circuits by ear and keyboard. A WoxHack team project, not finished yet. | TypeScript, React |
 | **[Portfolio Watchdog](https://github.com/Maze006/portfolio-watchdog)** | Watches five big US stocks for candlestick patterns, decides whether to buy, sell or hold, and trades a pretend $10,000. | Python, FastAPI, SQLite |
 | **[Internship Finder](https://github.com/Maze006/webscraper-project)** | Collects internships from job boards and company sites, and keeps only those in India or fully remote. | Python, Streamlit, SQLite |
+| **[Model Hub](https://github.com/Maze006/model-hub)** | Gives one task to any of your AI models, local or paid. They can answer separately, discuss it, or split the job as a team. | JavaScript, Node.js |
+| **[Manga Overlay](https://github.com/Maze006/manga-overlay)** | Replaces the Japanese text in manga with English, on any site. Nothing leaves your PC. | JavaScript, Chrome extension |
 | **PaperMap** (private for now) | Turns a research paper into a map of its claims, methods and results. Every point links to the exact quote it came from. | Python, FastAPI, React |
 
 ## Commit history
 
 <img src="commits.svg" width="840" alt="Timeline of my commits in public projects over the last six months">
 
-A few worth opening:
+The latest from each project, updated every day:
 
+<!-- commits:start -->
 | Date | Project | Commit |
 |---|---|---|
-| 26 Dec | Game Library | [Add a native launcher for Steam, Epic, Xbox, BlueStacks and local games](https://github.com/Maze006/Game-Manager/commit/417f716) |
-| 25 Dec | LifeGraph | [Add the dependency map, questions and life event simulator](https://github.com/Maze006/IdeationX/commit/2bbee44) |
-| 21 Dec | Crab Fight | [Put the same fight on a phone, and over other apps](https://github.com/Maze006/crab-fight-till-death/commit/94dd440) |
+| 27 Dec | Model Hub | [Model Hub: one window for giving tasks to any AI model, local or paid](https://github.com/Maze006/model-hub/commit/8b4c315) |
+| 27 Dec | Manga Overlay | [Add MITNC-1.1 license](https://github.com/Maze006/manga-overlay/commit/d5e70f6) |
+| 26 Dec | Game Library | [Add download steps to the README](https://github.com/Maze006/Game-Manager/commit/3045e34) |
+| 25 Dec | LifeGraph | [Add LifeGraph logo and use it in the app](https://github.com/Maze006/IdeationX/commit/ee9c2df) |
+| 22 Dec | Crab Fight | [Release 1.4.0: spell cooldowns, balanced mana, v5 magic-aware brains, matchup menu, and L…](https://github.com/Maze006/crab-fight-till-death/commit/34de0da) |
 | 20 Dec | Repo Builder | [Run most kinds of projects, not just six Python types](https://github.com/Maze006/solvex_hackthon/commit/02d1155) |
-| 20 Dec | Smirk | [Add a surface model with no-arbitrage conditions at every strike](https://github.com/Maze006/smirk-vol-surface/commit/7d4ed8f) |
-| 17 Dec | STEMSense | [Add a browser extension that finds equations on any page](https://github.com/Maze006/Woxhack/commit/9dc1203) |
-| 16 Sep | Skill-Badge Portal | [Add the admin review queue, and approval that mints a badge](https://github.com/Maze006/Badge-verification/commit/291b9f7) |
+| 20 Dec | Smirk | [Add SSVI surface model with no-arbitrage conditions at every strike](https://github.com/Maze006/smirk-vol-surface/commit/7d4ed8f) |
+| 17 Dec | STEMSense | [Integrate built-in OCR studio, extension tab snip & handoff, persistent preferences, and…](https://github.com/Maze006/Woxhack/commit/1d25b4b) |
+<!-- commits:end -->
 
 ## What I'm working on
 
