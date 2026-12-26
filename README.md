@@ -47,7 +47,7 @@ Tracks every software licence an organisation owns. The rules live in the databa
 | **[STEMSense](https://github.com/Maze006/Woxhack)** | Lets you explore equations, graphs and circuits by ear and keyboard. A WoxHack team project, not finished yet. | TypeScript, React |
 | **[Portfolio Watchdog](https://github.com/Maze006/portfolio-watchdog)** | Watches five big US stocks for candlestick patterns, decides whether to buy, sell or hold, and trades a pretend $10,000. | Python, FastAPI, SQLite |
 | **[Internship Finder](https://github.com/Maze006/webscraper-project)** | Collects internships from job boards and company sites, and keeps only those in India or fully remote. | Python, Streamlit, SQLite |
-| **PaperMap** (private for now) | Turns a research paper into a map of its claims, methods and results. Every point links to the exact quote it came from. | Python, FastAPI, React |
+
 
 ## Commit history
 
@@ -65,10 +65,6 @@ A few worth opening:
 | 17 Dec | STEMSense | [Add a browser extension that finds equations on any page](https://github.com/Maze006/Woxhack/commit/9dc1203) |
 | 16 Sep | Skill-Badge Portal | [Add the admin review queue, and approval that mints a badge](https://github.com/Maze006/Badge-verification/commit/291b9f7) |
 
-## What I'm working on
-
-- **MarketDreamer:** training trading agents inside simulated markets, then measuring what it costs them when the simulation is wrong.
-- **A medieval fantasy game** where kings and generals act on their own while you explore. It's back at the storyboard stage.
 
 ## Say hello
 
