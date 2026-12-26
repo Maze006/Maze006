@@ -51,7 +51,7 @@ Tracks every software licence an organisation owns. The rules live in the databa
 
 ## Commit history
 
-<img src="commits.svg" width="840" alt="Timeline of 56 commits across 10 public projects, from August to December 2026">
+<img src="commits.svg" width="840" alt="Timeline of my commits in public projects over the last six months">
 
 A few worth opening:
 
