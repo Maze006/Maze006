@@ -1,5 +1,4 @@
-"""Draw commits.svg, my commits in public projects over the last 26 weeks,
-and list the latest commit of each project in README.md.
+"""Draw commits.svg: my commits in public projects over the last 26 weeks.
 
 Run with: python scripts/commit_chart.py
 Set GITHUB_TOKEN to avoid GitHub's low limit for anonymous requests.
@@ -10,7 +9,6 @@ import html
 import json
 import os
 import pathlib
-import re
 import sys
 import urllib.error
 import urllib.request
@@ -19,11 +17,7 @@ USER = "Maze006"
 WEEKS = 26
 MAX_ROWS = 12
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = ROOT / "commits.svg"
-README = ROOT / "README.md"
-START, END = "<!-- commits:start -->", "<!-- commits:end -->"
-LISTED = 8
+OUT = pathlib.Path(__file__).resolve().parent.parent / "commits.svg"
 
 # Names to show. A repo that isn't listed shows its own name.
 NAMES = {
@@ -37,8 +31,6 @@ NAMES = {
     "Badge-verification": "Skill-Badge Portal",
     "webscraper-project": "Internship Finder",
     "portfolio-watchdog": "Portfolio Watchdog",
-    "model-hub": "Model Hub",
-    "manga-overlay": "Manga Overlay",
 }
 # Repos to leave off the chart.
 SKIP = {
@@ -121,26 +113,12 @@ def draw(weeks, last, start, end, today):
     return "\n".join(out + ["</svg>", ""])
 
 
-def list_latest(latest):
-    """Write the newest commit of each project between the two markers in README.md."""
-    lines = ["| Date | Project | Commit |", "|---|---|---|"]
-    newest = sorted(latest.items(), key=lambda item: item[1][0], reverse=True)[:LISTED]
-    for repo, (when, sha, message) in newest:
-        day = when.astimezone(IST)
-        text = message if len(message) <= 90 else message[:89].rstrip() + "…"
-        text = re.sub(r"([\\`*_\[\]|<>])", r"\\\1", text)
-        lines.append(f"| {day.day} {day:%b} | {NAMES.get(repo, repo)} | [{text}](https://github.com/{USER}/{repo}/commit/{sha}) |")
-    before, rest = README.read_text(encoding="utf-8").split(START)
-    after = rest.split(END)[1]
-    README.write_text(before + "\n".join([START, *lines, END]) + after, encoding="utf-8", newline="\n")
-
-
 def main():
     today = dt.datetime.now(IST).date()
     monday = today - dt.timedelta(days=today.weekday())
     start = monday - dt.timedelta(weeks=WEEKS - 1)
     end = monday + dt.timedelta(days=6)
-    weeks, last, latest = {}, {}, {}
+    weeks, last = {}, {}
     # Only public repos are read, and the visibility check keeps it that way.
     for repo in get_all(f"users/{USER}/repos?type=owner"):
         name = repo["name"]
@@ -153,14 +131,11 @@ def main():
             if start <= day <= end:
                 count[day - dt.timedelta(days=day.weekday() - 3)] += 1
                 last[name] = max(last.get(name, when), when)
-                if len(commit["parents"]) < 2 and (name not in latest or when > latest[name][0]):
-                    latest[name] = (when, commit["sha"][:7], commit["commit"]["message"].splitlines()[0])
         if count:
             weeks[name] = count
     if not weeks:
         sys.exit("No commits found, so the old chart was kept.")
     OUT.write_text(draw(weeks, last, start, end, today), encoding="utf-8", newline="\n")
-    list_latest(latest)
     print(sum(sum(c.values()) for c in weeks.values()), "commits in", len(weeks), "projects")
 
 
